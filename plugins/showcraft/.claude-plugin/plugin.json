@@ -1,6 +1,6 @@
 {
   "name": "showcraft",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Showcraft, the studio for people who make videos by talking: its MCP server (the scripts, takes, ideas, references, the niche's keys) and /showcraft:drive, the loop that answers the app's red button and chat.",
   "author": {
     "name": "Olivier",

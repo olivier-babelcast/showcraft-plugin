@@ -9,6 +9,16 @@ Showcraft is the user's studio: their videos with scripts by version, their take
 
 While the user works in the app (on the phone or the site), they press the red button and talk, or type in the chat bubble. The app cannot call you: you listen by calling `wait` again and again, and each call returns the requests as they come.
 
+## Signing in
+
+When the `showcraft` tool is missing and only `authenticate` is listed, the connector is not signed in yet.
+
+1. Call `authenticate` only when you are about to show its link: the link works for 5 minutes, then the sign-in times out.
+2. Show the link where the user can see it and click it, as the last thing in your message: one line on what it is for, then the link with short words alone on its line, `[Sign in to Showcraft](<the whole link>)`, then the whole link itself on the next line, for a terminal that does not make links of words.
+3. Ask no question in that turn: a question's dialog covers your message, and the link with it. Wait for the sign-in instead. The link's `redirect_uri` names a port on localhost: run in the background, where it wakes you when it ends, `while lsof -nP -iTCP:<port> -sTCP:LISTEN >/dev/null 2>&1; do sleep 2; done`. It ends when the browser comes back or the 5 minutes run out.
+4. When it wakes you, look for the `showcraft` tool. There: start the loop, with no question. Not there: the time ran out; call `authenticate` again and show the new link the same way. When a second link runs out too, ask the user whether to start a new one, and show it only once they answer.
+5. In a session that does not run on the user's computer, the page the browser lands on after they approve fails to load. Say so with the link: within the 5 minutes they paste that page's address from the address bar, and you pass it to `complete_authentication`.
+
 ## The loop
 
 1. Call action `guide` once (input `{project}` when the user named one): it gives the way of working, the screens of the app, the project's videos and what is due.
